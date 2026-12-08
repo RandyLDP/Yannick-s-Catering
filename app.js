@@ -1,149 +1,121 @@
+document.documentElement.classList.add("js");
+
 document.addEventListener("DOMContentLoaded", () => {
-  const mobileMenu = document.getElementById("mobile-menu");
-  const navMenu = document.querySelector(".nav-menu");
-  const navLinks = document.querySelectorAll(".nav-menu a"); // Select all links
+  /* ---------- Mobiel menu ---------- */
+  const toggle = document.getElementById("mobile-menu");
+  const navMenu = document.getElementById("nav-menu");
 
-  // Mobile menu toggle functionality
-  mobileMenu.addEventListener("click", () => {
-    navMenu.classList.toggle("active");
-    mobileMenu.classList.toggle("active");
+  const setMenu = (open) => {
+    navMenu.classList.toggle("active", open);
+    toggle.classList.toggle("active", open);
+    document.body.classList.toggle("menu-open", open);
+    if (open) document.getElementById("navbar").classList.remove("nav-hidden");
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Menu sluiten" : "Menu openen");
+  };
+
+  toggle.addEventListener("click", () =>
+    setMenu(!navMenu.classList.contains("active"))
+  );
+  navMenu.querySelectorAll("a").forEach((link) =>
+    link.addEventListener("click", () => setMenu(false))
+  );
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setMenu(false);
   });
 
-  // Close menu when a link is clicked (for mobile users)
-  navLinks.forEach((link) => {
-    link.addEventListener("click", () => {
-      navMenu.classList.remove("active");
-      mobileMenu.classList.remove("active");
-    });
-  });
-});
+  /* ---------- Navbar bij scrollen ---------- */
+  const navbar = document.getElementById("navbar");
+  let lastY = 0;
+  const onScroll = () => {
+    const y = window.scrollY;
+    navbar.classList.toggle("nav-scrolled", y > 40);
+    const hide =
+      y > lastY && y > 300 && !navMenu.classList.contains("active");
+    navbar.classList.toggle("nav-hidden", hide);
+    lastY = Math.max(0, y);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 
-// Hero Slider functionality
-document.addEventListener("DOMContentLoaded", function () {
-  const slides = document.querySelectorAll(".slide");
-  let currentSlide = 0;
-
-  // Show first slide
-  slides[0].classList.add("active");
-
-  // Change slide every 3 seconds
-  setInterval(function () {
-    slides[currentSlide].classList.remove("active");
-    currentSlide = (currentSlide + 1) % slides.length;
-    slides[currentSlide].classList.add("active");
-  }, 3000);
-
-  // Navbar functionality
-  let lastScrollTop = 0;
-  const navbar = document.querySelector(".navbar");
-  const navbarHeight = navbar.offsetHeight;
-
-  window.addEventListener("scroll", function () {
-    let scrollTop = window.scrollY || document.documentElement.scrollTop;
-
-    if (scrollTop > 50) {
-      navbar.classList.add("nav-scrolled");
-    } else {
-      navbar.classList.remove("nav-scrolled");
-    }
-
-    if (scrollTop > lastScrollTop && scrollTop > navbarHeight) {
-      navbar.classList.add("nav-hidden");
-    } else {
-      navbar.classList.remove("nav-hidden");
-    }
-
-    lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
-  });
-
-  // Gallery functionality
-  const galleryContainer = document.querySelector(".gallery-container");
-  const galleryItems = document.querySelectorAll(".gallery-item");
-  const dotsContainer = document.querySelector(".gallery-dots");
-  let currentIndex = 0;
-
-  function initGallery() {
-    if (window.innerWidth <= 768) {
-      // Mobile Setup
-      galleryItems.forEach((item) => (item.style.display = "none"));
-      galleryItems[0].style.display = "block";
-      setupDots();
-    } else {
-      // Desktop Setup
-      galleryItems.forEach((item) => (item.style.display = "block"));
-      dotsContainer.innerHTML = "";
-    }
+  /* ---------- Reveal-animaties ---------- */
+  const revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add("is-visible"));
   }
 
-  function setupDots() {
-    dotsContainer.innerHTML = "";
-    galleryItems.forEach((_, index) => {
-      const dot = document.createElement("div");
-      dot.classList.add("dot");
-      if (index === 0) dot.classList.add("active");
-      dot.addEventListener("click", () => updateGallery(index));
-      dotsContainer.appendChild(dot);
-    });
-  }
+  /* ---------- Galerij-dots (mobiel) ---------- */
+  const gallery = document.getElementById("gallery");
+  const dotsWrap = document.getElementById("gallery-dots");
+  const items = [...gallery.children];
+  items.forEach(() => dotsWrap.appendChild(document.createElement("span")));
+  const dots = [...dotsWrap.children];
 
-  function updateGallery(index) {
-    if (window.innerWidth <= 768) {
-      galleryItems.forEach((item) => (item.style.display = "none"));
-      galleryItems[index].style.display = "block";
+  const updateDots = () => {
+    const step = items[1].offsetLeft - items[0].offsetLeft || 1;
+    const maxScroll = gallery.scrollWidth - gallery.clientWidth;
+    let index = Math.round(gallery.scrollLeft / step);
+    if (gallery.scrollLeft >= maxScroll - 4) index = items.length - 1;
+    dots.forEach((d, i) => d.classList.toggle("active", i === index));
+  };
+  gallery.addEventListener("scroll", updateDots, { passive: true });
+  updateDots();
 
-      const dots = document.querySelectorAll(".dot");
-      dots.forEach((dot) => dot.classList.remove("active"));
-      dots[index].classList.add("active");
-
-      currentIndex = index;
-    }
-  }
-
-  // Touch events for mobile gallery
-  let touchStartX = 0;
-  let touchEndX = 0;
-
-  galleryContainer.addEventListener(
-    "touchstart",
-    (e) => {
-      touchStartX = e.touches[0].clientX;
-    },
-    false
+  /* ---------- Dienst-knop vult formulier voor ---------- */
+  const serviceSelect = document.getElementById("service");
+  document.querySelectorAll("[data-service]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      serviceSelect.value = btn.dataset.service;
+    })
   );
 
-  galleryContainer.addEventListener(
-    "touchend",
-    (e) => {
-      if (window.innerWidth <= 768) {
-        touchEndX = e.changedTouches[0].clientX;
-        handleSwipe();
-      }
-    },
-    false
-  );
+  /* ---------- Formulier versturen zonder pagina te verlaten ---------- */
+  const form = document.getElementById("contactForm");
+  const status = document.createElement("p");
+  status.className = "form-status";
+  status.setAttribute("role", "status");
+  form.appendChild(status);
 
-  function handleSwipe() {
-    const swipeThreshold = 50;
-    const diff = touchStartX - touchEndX;
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+    status.className = "form-status";
+    status.textContent = "Bezig met versturen…";
 
-    if (Math.abs(diff) > swipeThreshold) {
-      if (diff > 0) {
-        currentIndex = (currentIndex + 1) % galleryItems.length;
-      } else {
-        currentIndex =
-          (currentIndex - 1 + galleryItems.length) % galleryItems.length;
-      }
-      updateGallery(currentIndex);
+    try {
+      const res = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" },
+      });
+      if (!res.ok) throw new Error("Request failed");
+      form.reset();
+      status.classList.add("success");
+      status.textContent =
+        "Bedankt! Je aanvraag is verstuurd. We nemen zo snel mogelijk contact met je op.";
+    } catch {
+      status.classList.add("error");
+      status.textContent =
+        "Er ging iets mis. Probeer het opnieuw of bel/WhatsApp ons op 06 19 02 23 99.";
+    } finally {
+      button.disabled = false;
     }
-  }
-
-  // Initialize gallery
-  initGallery();
-
-  // Debounce resize event
-  let resizeTimeout;
-  window.addEventListener("resize", function () {
-    clearTimeout(resizeTimeout);
-    resizeTimeout = setTimeout(initGallery, 250);
   });
+
+  /* ---------- Jaartal footer ---------- */
+  document.getElementById("year").textContent = new Date().getFullYear();
 });

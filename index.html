@@ -3,66 +3,107 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Yannick's Catering</title>
+    <title>Yannick's Catering | Catering op maat voor elke gelegenheid</title>
+    <meta
+      name="description"
+      content="Yannick's Catering: verse, smaakvolle catering voor groepsevents, private parties en mise en place voor restaurants. Vraag vrijblijvend een offerte aan."
+    />
+    <meta name="theme-color" content="#0e1f3d" />
 
-    <link rel="stylesheet" href="style.css" />
-    <link rel="icon" type="image/x-icon" href="images/favicon.ico" />
-
+    <link rel="icon" type="image/png" href="images/logo-blue.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap"
+      rel="stylesheet"
+    />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
     />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preload" as="image" href="images/web/hero1.jpg" />
 
     <script defer src="app.js"></script>
   </head>
   <body>
     <!-- Navbar -->
-    <nav class="navbar">
-      <div class="navbar-container">
-        <a href="#" class="logo">
-          <img src="images/logo.png" alt="Yannick's Catering Logo" />
+    <nav class="navbar" id="navbar">
+      <div class="container navbar-container">
+        <a href="#top" class="logo" aria-label="Yannick's Catering – home">
+          <img src="images/logo-white.png" alt="Yannick's Catering" />
         </a>
 
-        <ul class="nav-menu">
-          <li><a href="#">Home</a></li>
-          <li><a href="#services">Diensten</a></li>
-          <li><a href="mailto:info@yannickscatering.com">Contact</a></li>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="#over-ons">Over ons</a></li>
+          <li><a href="#diensten">Diensten</a></li>
+          <li><a href="#werk">Ons werk</a></li>
+          <li><a href="#werkwijze">Werkwijze</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li class="nav-cta-mobile">
+            <a href="#contact" class="btn btn-light">Offerte aanvragen</a>
+          </li>
         </ul>
-        <div class="menu-toggle" id="mobile-menu">
+
+        <a href="#contact" class="btn btn-light nav-cta">Offerte aanvragen</a>
+
+        <button
+          class="menu-toggle"
+          id="mobile-menu"
+          aria-label="Menu openen"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+        >
           <span class="bar"></span>
           <span class="bar"></span>
           <span class="bar"></span>
-        </div>
+        </button>
       </div>
     </nav>
 
-    <!-- Hero Section -->
-    <header class="hero">
-      <div class="hero-slider">
-        <div
-          class="slide"
-          style="background-image: url('../images/hero1.JPG')"
-        ></div>
-        <div
-          class="slide"
-          style="background-image: url('../images/hero2.JPG')"
-        ></div>
-      </div>
-      <div class="hero-content">
-        <h1>
-          Heerlijke Catering voor Elke Gelegenheid – Smaakvol, Vers & Zorgeloos
-          Genieten!
+    <!-- Hero -->
+    <header class="hero" id="top">
+      <div class="container hero-inner">
+        <p class="eyebrow reveal">Catering &amp; mise en place</p>
+        <h1 class="reveal">
+          Heerlijke catering voor elke gelegenheid.
+          <em>Smaakvol, vers &amp; zorgeloos.</em>
         </h1>
-        <p>Ervaar een topculinaire beleving met Yannick's Catering</p>
-        <a href="mailto:info@yannickscatering.nl" class="btn">Contact</a>
+        <p class="hero-lead reveal">
+          Van een intiem diner tot een groot bedrijfsevenement: Yannick's
+          Catering brengt een topculinaire beleving naar jouw locatie, met verse
+          ingrediënten en persoonlijke aandacht.
+        </p>
+        <div class="hero-actions reveal">
+          <a href="#contact" class="btn btn-primary">Vraag een offerte aan</a>
+          <a href="#werk" class="btn btn-ghost">Bekijk ons werk</a>
+        </div>
+      </div>
+
+      <div class="container hero-media">
+        <figure class="hero-img hero-img--large reveal">
+          <img
+            src="images/web/hero1.jpg"
+            alt="Fijn bereid gerecht van Yannick's Catering"
+          />
+        </figure>
+        <figure class="hero-img reveal">
+          <img
+            src="images/web/hero2.jpg"
+            alt="Hapjes geserveerd door Yannick's Catering"
+          />
+        </figure>
       </div>
     </header>
 
-    <!-- About Us Section -->
-    <section id="about" class="about">
-      <h2>Over Ons</h2>
-      <div class="about-content">
-        <div class="about-text">
+    <!-- Over ons -->
+    <section id="over-ons" class="section section--cream">
+      <div class="container split">
+        <div class="split-head reveal">
+          <p class="eyebrow eyebrow--blue">Over ons</p>
+          <h2>Passie voor koken, gecombineerd met professionele service.</h2>
+        </div>
+        <div class="split-body reveal">
           <p>
             Bij Yannick's Catering combineren we passie voor koken met
             professionele service. Met jarenlange ervaring in de horeca zorgen
@@ -72,138 +113,404 @@
           </p>
           <p>
             Of het nu gaat om een intiem diner, een groot bedrijfsevenement of
-            restaurantondersteuning, wij leveren maatwerk dat perfect aansluit
-            bij uw wensen en verwachtingen.
+            restaurantondersteuning: wij leveren maatwerk dat perfect aansluit
+            bij jouw wensen en verwachtingen.
           </p>
+          <ul class="tags">
+            <li>Verse ingrediënten</li>
+            <li>Maatwerk</li>
+            <li>Jarenlange horeca-ervaring</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- Services Section -->
-    <section id="services" class="services">
-      <h2>Onze Diensten</h2>
-      <div class="cards">
-        <div class="card">
-          <img src="images/table.jpg" alt="Wedding Catering" />
-          <h3>Groep Events</h3>
-          <p>
-            Geniet van heerlijk eten met je groep, zonder zorgen! Of het nu gaat
-            om een bedrijfslunch, familiebijeenkomst of feest, wij verzorgen
-            smaakvolle en gevarieerde catering op maat. Verse ingrediënten,
-            topkwaliteit en een service die bij jouw evenement past.
-          </p>
+    <!-- Diensten -->
+    <section id="diensten" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow eyebrow--blue">Onze diensten</p>
+          <h2>Catering die past bij jouw moment</h2>
         </div>
-        <div class="card">
-          <img src="images/corporate.jpg" alt="Corporate Events" />
-          <h3>Restaurant MEP</h3>
-          <p>
-            Heb je extra ondersteuning nodig in de keuken? Wij bieden
-            professionele mise en place-services voor restaurants, zodat jouw
-            team zich kan focussen op service en presentatie. Van het
-            voorbereiden van ingrediënten tot het portioneren en sauzen
-            klaarmaken. Wij zorgen voor een efficiënte en gestroomlijnde keuken.
-            Bespaar tijd en verhoog de productiviteit met onze betrouwbare mise
-            en place-oplossingen.
-          </p>
+
+        <article class="service reveal">
+          <figure class="service-img">
+            <img
+              src="images/web/table.jpg"
+              alt="Gedekte tafel voor een groepsevent"
+              loading="lazy"
+            />
+          </figure>
+          <div class="service-body">
+            <span class="service-num">01</span>
+            <h3>Groep events</h3>
+            <p>
+              Geniet van heerlijk eten met je groep, zonder zorgen. Of het nu
+              gaat om een bedrijfslunch, familiebijeenkomst of feest: wij
+              verzorgen smaakvolle en gevarieerde catering op maat, met verse
+              ingrediënten en een service die bij jouw evenement past.
+            </p>
+            <dl class="service-meta">
+              <div>
+                <dt>Ideaal voor</dt>
+                <dd>Bedrijfslunches, familiebijeenkomsten, feesten</dd>
+              </div>
+              <div>
+                <dt>Aanbod</dt>
+                <dd>Gevarieerde catering op maat</dd>
+              </div>
+            </dl>
+            <a href="#contact" class="btn btn-outline" data-service="Groep events"
+              >Vraag een offerte aan</a
+            >
+          </div>
+        </article>
+
+        <article class="service service--reverse reveal">
+          <figure class="service-img">
+            <img
+              src="images/web/corporate.jpg"
+              alt="Mise en place in een professionele keuken"
+              loading="lazy"
+            />
+          </figure>
+          <div class="service-body">
+            <span class="service-num">02</span>
+            <h3>Restaurant MEP</h3>
+            <p>
+              Extra ondersteuning nodig in de keuken? Wij bieden professionele
+              mise en place-services voor restaurants, zodat jouw team zich kan
+              focussen op service en presentatie. Bespaar tijd en verhoog de
+              productiviteit met onze betrouwbare oplossingen.
+            </p>
+            <dl class="service-meta">
+              <div>
+                <dt>Ideaal voor</dt>
+                <dd>Restaurants en keukenteams</dd>
+              </div>
+              <div>
+                <dt>Aanbod</dt>
+                <dd>Ingrediënten voorbereiden, portioneren, sauzen</dd>
+              </div>
+            </dl>
+            <a href="#contact" class="btn btn-outline" data-service="Restaurant MEP"
+              >Vraag een offerte aan</a
+            >
+          </div>
+        </article>
+
+        <article class="service reveal">
+          <figure class="service-img">
+            <img
+              src="images/web/salmon.jpg"
+              alt="Luxe hapjes met zalm voor een private party"
+              loading="lazy"
+            />
+          </figure>
+          <div class="service-body">
+            <span class="service-num">03</span>
+            <h3>Private parties</h3>
+            <p>
+              Maak van jouw privéfeest een onvergetelijke ervaring met onze
+              exclusieve catering. Van luxe hapjes tot uitgebreide diners: wij
+              nemen alles uit handen, zodat jij zorgeloos kunt genieten met
+              jouw gasten.
+            </p>
+            <dl class="service-meta">
+              <div>
+                <dt>Ideaal voor</dt>
+                <dd>Verjaardagen, jubilea, intieme bijeenkomsten</dd>
+              </div>
+              <div>
+                <dt>Aanbod</dt>
+                <dd>Van luxe hapjes tot uitgebreide diners</dd>
+              </div>
+            </dl>
+            <a href="#contact" class="btn btn-outline" data-service="Private party"
+              >Vraag een offerte aan</a
+            >
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Waarom -->
+    <section class="section section--navy">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <h2>Waarom Yannick's Catering?</h2>
         </div>
-        <div class="card">
-          <img src="images/salmon.jpg" alt="Private Parties" />
-          <h3>Private Parties</h3>
-          <p>
-            Maak van jouw privéfeest een onvergetelijke ervaring met onze
-            exclusieve catering. Of het nu gaat om een verjaardagsfeest, een
-            jubileum of een intieme bijeenkomst, wij verzorgen heerlijke
-            gerechten en een topservice op maat. Van luxe hapjes tot uitgebreide
-            diners, wij nemen alles uit handen, zodat jij zorgeloos kunt
-            genieten met jouw gasten.
-          </p>
+        <div class="usp-grid">
+          <div class="usp reveal">
+            <i class="fa-solid fa-leaf" aria-hidden="true"></i>
+            <h3>Vers &amp; smaakvol</h3>
+            <p>
+              We werken met verse ingrediënten en topkwaliteit, met creativiteit
+              in de keuken.
+            </p>
+            <span class="usp-num" aria-hidden="true">01</span>
+          </div>
+          <div class="usp reveal">
+            <i class="fa-solid fa-utensils" aria-hidden="true"></i>
+            <h3>Volledig op maat</h3>
+            <p>
+              Elk menu stemmen we af op jouw gelegenheid, gasten en
+              verwachtingen.
+            </p>
+            <span class="usp-num" aria-hidden="true">02</span>
+          </div>
+          <div class="usp reveal">
+            <i class="fa-solid fa-handshake" aria-hidden="true"></i>
+            <h3>Persoonlijk &amp; zorgeloos</h3>
+            <p>
+              Eén aanspreekpunt en persoonlijke aandacht, zodat jij kunt
+              genieten.
+            </p>
+            <span class="usp-num" aria-hidden="true">03</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Gallery Section -->
-    <section class="gallery">
-      <h2>Ons Werk</h2>
-      <div class="gallery-container">
-        <div class="gallery-item">
-          <img src="images/gallery/chef.JPG" alt="Catering Creation 1" />
-        </div>
-        <div class="gallery-item">
-          <img src="images/gallery/jam.JPG" alt="Catering Creation 2" />
-        </div>
-        <div class="gallery-item">
-          <img src="images/gallery/meat.JPG" alt="Catering Creation 3" />
-        </div>
-        <div class="gallery-item">
-          <img src="images/gallery/risso.JPG" alt="Catering Creation 4" />
-        </div>
-        <div class="gallery-item">
-          <img src="images/gallery/panna.JPG" alt="Catering Creation 5" />
-        </div>
-        <div class="gallery-item">
-          <img src="images/gallery/crumb.JPG" alt="Catering Creation 6" />
+    <!-- Gallery -->
+    <section id="werk" class="section">
+      <div class="container">
+        <div class="section-head section-head--row reveal">
+          <div>
+            <p class="eyebrow eyebrow--blue">Ons werk</p>
+            <h2>Een greep uit onze keuken</h2>
+          </div>
+          <a
+            href="https://www.instagram.com/yannickscatering/"
+            target="_blank"
+            rel="noopener"
+            class="link-arrow"
+            ><i class="fab fa-instagram" aria-hidden="true"></i> Meer op
+            Instagram <span aria-hidden="true">→</span></a
+          >
         </div>
       </div>
-      <!-- Mobile Navigation Dots -->
-      <div class="gallery-dots"></div>
+      <div class="gallery" id="gallery">
+        <figure class="gallery-item gallery-item--tall">
+          <img src="images/web/chef.jpg" alt="Chef aan het werk" loading="lazy" />
+        </figure>
+        <figure class="gallery-item">
+          <img src="images/web/jam.jpg" alt="Gerecht met jam" loading="lazy" />
+        </figure>
+        <figure class="gallery-item">
+          <img src="images/web/meat.jpg" alt="Vleesgerecht" loading="lazy" />
+        </figure>
+        <figure class="gallery-item">
+          <img src="images/web/risso.jpg" alt="Risotto" loading="lazy" />
+        </figure>
+        <figure class="gallery-item">
+          <img src="images/web/panna.jpg" alt="Panna cotta" loading="lazy" />
+        </figure>
+        <figure class="gallery-item gallery-item--wide">
+          <img src="images/web/crumb.jpg" alt="Dessert met crumble" loading="lazy" />
+        </figure>
+      </div>
+      <div class="gallery-dots" id="gallery-dots" aria-hidden="true"></div>
     </section>
 
-    <!-- Contact Form Section -->
+    <!-- Werkwijze -->
+    <section id="werkwijze" class="section section--cream">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow eyebrow--blue">Werkwijze</p>
+          <h2>In drie stappen geregeld</h2>
+        </div>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-num">1</span>
+            <h3>Vertel ons je plannen</h3>
+            <p>
+              Laat via het formulier, telefoon of WhatsApp weten wat je in
+              gedachten hebt.
+            </p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">2</span>
+            <h3>Voorstel op maat</h3>
+            <p>
+              We stemmen het menu en de invulling af op jouw wensen, gasten en
+              budget.
+            </p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">3</span>
+            <h3>Zorgeloos genieten</h3>
+            <p>
+              Wij verzorgen de catering, jij geniet samen met je gasten.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Contact -->
     <section id="contact" class="contact">
-      <h2>Vraag een vrijblijfende offerte aan</h2>
-      <div class="contact-container">
-        <form
-          id="contactForm"
-          action="https://formspree.io/f/xldgzblz"
-          method="POST"
-        >
-          <div class="form-group">
-            <label for="name" name="name">Naam</label>
-            <input type="text" id="name" name="name" required />
+      <div class="container">
+        <h2 class="contact-title reveal">Laten we praten</h2>
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <p class="contact-lead">
+              Vraag een vrijblijvende offerte aan. We nemen zo snel mogelijk
+              contact met je op.
+            </p>
+            <ul class="contact-list">
+              <li>
+                <a href="tel:+31619022399"
+                  ><i class="fa-solid fa-phone" aria-hidden="true"></i> 06 19 02 23 99</a
+                >
+              </li>
+              <li>
+                <a href="https://wa.me/31619022399" target="_blank" rel="noopener"
+                  ><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp ons</a
+                >
+              </li>
+              <li>
+                <a href="mailto:info@yannickscatering.nl"
+                  ><i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                  info@yannickscatering.nl</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.instagram.com/yannickscatering/"
+                  target="_blank"
+                  rel="noopener"
+                  ><i class="fab fa-instagram" aria-hidden="true"></i>
+                  @yannickscatering</a
+                >
+              </li>
+            </ul>
           </div>
 
-          <div class="form-group">
-            <label for="email" name="email">E-mail</label>
-            <input type="email" id="email" name="email" required />
-          </div>
+          <form
+            id="contactForm"
+            class="contact-form reveal"
+            action="https://formspree.io/f/xldgzblz"
+            method="POST"
+          >
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Naam *</label>
+                <input type="text" id="name" name="name" autocomplete="name" required />
+              </div>
+              <div class="form-group">
+                <label for="email">E-mail *</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+            </div>
 
-          <div class="form-group">
-            <label for="phone" name="phone">Telefoonnummer</label>
-            <input type="tel" id="phone" name="phone" />
-          </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone">Telefoonnummer</label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel" />
+              </div>
+              <div class="form-group">
+                <label for="service">Soort aanvraag</label>
+                <select id="service" name="service">
+                  <option value="">Maak een keuze</option>
+                  <option>Groep events</option>
+                  <option>Restaurant MEP</option>
+                  <option>Private party</option>
+                  <option>Anders</option>
+                </select>
+              </div>
+            </div>
 
-          <div class="form-group">
-            <label for="message" name="message">Bericht</label>
-            <textarea id="message" name="message" rows="5" required></textarea>
-          </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="date">Datum</label>
+                <input type="date" id="date" name="date" />
+              </div>
+              <div class="form-group">
+                <label for="guests">Aantal gasten</label>
+                <input type="number" id="guests" name="guests" min="1" inputmode="numeric" />
+              </div>
+            </div>
 
-          <button type="submit" class="btn">Verstuur</button>
-        </form>
+            <div class="form-group">
+              <label for="message">Bericht *</label>
+              <textarea id="message" name="message" rows="5" required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-light btn-block">
+              Verstuur aanvraag <span aria-hidden="true">→</span>
+            </button>
+          </form>
+        </div>
       </div>
     </section>
 
     <!-- Footer -->
-    <footer>
-      <p>&copy; 2024 Yannick's Catering. All rights reserved.</p>
-      <ul class="footer-links">
-        <!-- <li><a href="#">Privacy Policy</a></li>
-        <li><a href="#">Terms of Service</a></li> -->
-        <li>
-          <a href="https://www.instagram.com/yannickscatering/" target="_blank">
-            <i class="fab fa-instagram"></i> Instagram
-          </a>
-        </li>
-        <li>
-          <a class="phone" href="tel:+31619022399">
-            <i class="fa-solid fa-phone"> 0619022399 </i></a
-          >
-        </li>
-        <li>
-          <a href="http://wa.me/31619022399" target="_blank">
-            <i class="fab fa-whatsapp my-float"></i> Whatsapp</a
-          >
-        </li>
-      </ul>
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <img src="images/logo-white.png" alt="Yannick's Catering" loading="lazy" />
+          <p>Smaakvol, vers &amp; zorgeloos genieten.</p>
+        </div>
+        <div>
+          <h4>Menu</h4>
+          <ul>
+            <li><a href="#over-ons">Over ons</a></li>
+            <li><a href="#diensten">Diensten</a></li>
+            <li><a href="#werk">Ons werk</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+31619022399">06 19 02 23 99</a></li>
+            <li><a href="mailto:info@yannickscatering.nl">info@yannickscatering.nl</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Volg ons</h4>
+          <ul class="footer-social">
+            <li>
+              <a
+                href="https://www.instagram.com/yannickscatering/"
+                target="_blank"
+                rel="noopener"
+                aria-label="Instagram"
+                ><i class="fab fa-instagram"></i
+              ></a>
+            </li>
+            <li>
+              <a
+                href="https://wa.me/31619022399"
+                target="_blank"
+                rel="noopener"
+                aria-label="WhatsApp"
+                ><i class="fab fa-whatsapp"></i
+              ></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <p>&copy; <span id="year">2025</span> Yannick's Catering. Alle rechten voorbehouden.</p>
+      </div>
     </footer>
+
+    <!-- Floating WhatsApp -->
+    <a
+      href="https://wa.me/31619022399"
+      class="whatsapp-float"
+      target="_blank"
+      rel="noopener"
+      aria-label="Stuur ons een WhatsApp-bericht"
+      ><i class="fab fa-whatsapp"></i
+    ></a>
   </body>
 </html>

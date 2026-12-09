@@ -31,7 +31,7 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
     />
     <link rel="stylesheet" href="style.css" />
-    <link rel="preload" as="image" href="images/web/hero1.jpg" />
+    <link rel="preload" as="image" href="images/web/hero1.jpg" fetchpriority="high" />
 
     <script type="application/ld+json">
 [
@@ -156,7 +156,7 @@
     <nav class="navbar" id="navbar">
       <div class="container navbar-container">
         <a href="#top" class="logo" aria-label="Yannick's Catering – home">
-          <img src="images/logo-white.png" alt="Yannick's Catering" />
+          <img src="images/logo-white.png" alt="Yannick's Catering" width="500" height="287" />
         </a>
 
         <ul class="nav-menu" id="nav-menu">
@@ -164,6 +164,7 @@
           <li><a href="#diensten">Diensten</a></li>
           <li><a href="#werk">Ons werk</a></li>
           <li><a href="#werkwijze">Werkwijze</a></li>
+          <li><a href="#faq">FAQ</a></li>
           <li><a href="#contact">Contact</a></li>
           <li class="nav-cta-mobile">
             <a href="#contact" class="btn btn-light">Offerte aanvragen</a>
@@ -208,13 +209,13 @@
       <div class="container hero-media">
         <figure class="hero-img hero-img--large reveal">
           <img
-            src="images/web/hero1.jpg"
+            src="images/web/hero1.jpg" width="2000" height="1333" fetchpriority="high"
             alt="Fijn bereid gerecht van Yannick's Catering"
           />
         </figure>
         <figure class="hero-img reveal">
           <img
-            src="images/web/hero2.jpg"
+            src="images/web/hero2.jpg" width="2000" height="1333" loading="lazy"
             alt="Hapjes geserveerd door Yannick's Catering"
           />
         </figure>
@@ -261,14 +262,14 @@
         <article class="service reveal">
           <figure class="service-img">
             <img
-              src="images/web/table.jpg"
+              src="images/web/table.jpg" width="1200" height="800"
               alt="Gedekte tafel voor een groepsevent"
               loading="lazy"
             />
           </figure>
           <div class="service-body">
             <span class="service-num">01</span>
-            <h3>Groep events</h3>
+            <h3><a href="/bedrijfscatering/" class="title-link">Groep events</a></h3>
             <p>
               Geniet van heerlijk eten met je groep, zonder zorgen. Of het nu
               gaat om een bedrijfslunch, familiebijeenkomst of feest: wij
@@ -294,14 +295,14 @@
         <article class="service service--reverse reveal">
           <figure class="service-img">
             <img
-              src="images/web/corporate.jpg"
+              src="images/web/corporate.jpg" width="980" height="1200"
               alt="Mise en place in een professionele keuken"
               loading="lazy"
             />
           </figure>
           <div class="service-body">
             <span class="service-num">02</span>
-            <h3>Restaurant MEP</h3>
+            <h3><a href="/restaurant-mep/" class="title-link">Restaurant MEP</a></h3>
             <p>
               Extra ondersteuning nodig in de keuken? Wij bieden professionele
               mise en place-services voor restaurants, zodat jouw team zich kan
@@ -327,14 +328,14 @@
         <article class="service reveal">
           <figure class="service-img">
             <img
-              src="images/web/salmon.jpg"
+              src="images/web/salmon.jpg" width="1200" height="799"
               alt="Luxe hapjes met zalm voor een private party"
               loading="lazy"
             />
           </figure>
           <div class="service-body">
             <span class="service-num">03</span>
-            <h3>Private parties</h3>
+            <h3><a href="/private-catering/" class="title-link">Private parties</a></h3>
             <p>
               Maak van jouw privéfeest een onvergetelijke ervaring met onze
               exclusieve catering. Van luxe hapjes tot uitgebreide diners: wij
@@ -417,22 +418,22 @@
       </div>
       <div class="gallery" id="gallery">
         <figure class="gallery-item gallery-item--tall">
-          <img src="images/web/chef.jpg" alt="Chef aan het werk" loading="lazy" />
+          <img src="images/web/chef.jpg" width="1200" height="800" alt="Chef aan het werk in de keuken van Yannick's Catering" loading="lazy" />
         </figure>
         <figure class="gallery-item">
-          <img src="images/web/jam.jpg" alt="Gerecht met jam" loading="lazy" />
+          <img src="images/web/jam.jpg" width="1200" height="800" alt="Dessert met rode vruchten" loading="lazy" />
         </figure>
         <figure class="gallery-item">
-          <img src="images/web/meat.jpg" alt="Vleesgerecht" loading="lazy" />
+          <img src="images/web/meat.jpg" width="1200" height="800" alt="Vleesgerecht" loading="lazy" />
         </figure>
         <figure class="gallery-item">
-          <img src="images/web/risso.jpg" alt="Risotto" loading="lazy" />
+          <img src="images/web/risso.jpg" width="1200" height="800" alt="Risotto" loading="lazy" />
         </figure>
         <figure class="gallery-item">
-          <img src="images/web/panna.jpg" alt="Panna cotta" loading="lazy" />
+          <img src="images/web/panna.jpg" width="1200" height="800" alt="Panna cotta" loading="lazy" />
         </figure>
         <figure class="gallery-item gallery-item--wide">
-          <img src="images/web/crumb.jpg" alt="Dessert met crumble" loading="lazy" />
+          <img src="images/web/crumb.jpg" width="1200" height="800" alt="Crumble wordt bereid door een kok" loading="lazy" />
         </figure>
       </div>
       <div class="gallery-dots" id="gallery-dots" aria-hidden="true"></div>
@@ -616,16 +617,22 @@
     <footer class="footer">
       <div class="container footer-grid">
         <div class="footer-brand">
-          <img src="images/logo-white.png" alt="Yannick's Catering" loading="lazy" />
+          <img src="images/logo-white.png" alt="Yannick's Catering" width="500" height="287" loading="lazy" />
           <p>Smaakvol, vers &amp; zorgeloos genieten.</p>
         </div>
         <div>
-          <h4>Menu</h4>
+          <h4>Diensten</h4>
           <ul>
-            <li><a href="#over-ons">Over ons</a></li>
-            <li><a href="#diensten">Diensten</a></li>
-            <li><a href="#werk">Ons werk</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="/bedrijfscatering/">Bedrijfscatering</a></li>
+            <li><a href="/private-catering/">Private catering</a></li>
+            <li><a href="/restaurant-mep/">Restaurant MEP</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Regio</h4>
+          <ul>
+            <li><a href="/catering-haarlem/">Catering Haarlem</a></li>
+            <li><a href="/catering-amsterdam/">Catering Amsterdam</a></li>
           </ul>
         </div>
         <div>

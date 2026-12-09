@@ -57,65 +57,69 @@ document.addEventListener("DOMContentLoaded", () => {
     revealEls.forEach((el) => el.classList.add("is-visible"));
   }
 
-  /* ---------- Galerij-dots (mobiel) ---------- */
+  /* ---------- Galerij, dienst-knoppen en formulier (alleen op de homepage) ---------- */
   const gallery = document.getElementById("gallery");
-  const dotsWrap = document.getElementById("gallery-dots");
-  const items = [...gallery.children];
-  items.forEach(() => dotsWrap.appendChild(document.createElement("span")));
-  const dots = [...dotsWrap.children];
-
-  const updateDots = () => {
-    const step = items[1].offsetLeft - items[0].offsetLeft || 1;
-    const maxScroll = gallery.scrollWidth - gallery.clientWidth;
-    let index = Math.round(gallery.scrollLeft / step);
-    if (gallery.scrollLeft >= maxScroll - 4) index = items.length - 1;
-    dots.forEach((d, i) => d.classList.toggle("active", i === index));
-  };
-  gallery.addEventListener("scroll", updateDots, { passive: true });
-  updateDots();
-
-  /* ---------- Dienst-knop vult formulier voor ---------- */
-  const serviceSelect = document.getElementById("service");
-  document.querySelectorAll("[data-service]").forEach((btn) =>
-    btn.addEventListener("click", () => {
-      serviceSelect.value = btn.dataset.service;
-    })
-  );
-
-  /* ---------- Formulier versturen zonder pagina te verlaten ---------- */
   const form = document.getElementById("contactForm");
-  const status = document.createElement("p");
-  status.className = "form-status";
-  status.setAttribute("role", "status");
-  form.appendChild(status);
+  if (gallery && form) {
+    /* ---------- Galerij-dots (mobiel) ---------- */
+    const dotsWrap = document.getElementById("gallery-dots");
+    const items = [...gallery.children];
+    items.forEach(() => dotsWrap.appendChild(document.createElement("span")));
+    const dots = [...dotsWrap.children];
 
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const button = form.querySelector('button[type="submit"]');
-    button.disabled = true;
+    const updateDots = () => {
+      const step = items[1].offsetLeft - items[0].offsetLeft || 1;
+      const maxScroll = gallery.scrollWidth - gallery.clientWidth;
+      let index = Math.round(gallery.scrollLeft / step);
+      if (gallery.scrollLeft >= maxScroll - 4) index = items.length - 1;
+      dots.forEach((d, i) => d.classList.toggle("active", i === index));
+    };
+    gallery.addEventListener("scroll", updateDots, { passive: true });
+    updateDots();
+
+    /* ---------- Dienst-knop vult formulier voor ---------- */
+    const serviceSelect = document.getElementById("service");
+    document.querySelectorAll("[data-service]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        serviceSelect.value = btn.dataset.service;
+      })
+    );
+
+    /* ---------- Formulier versturen zonder pagina te verlaten ---------- */
+    const status = document.createElement("p");
     status.className = "form-status";
-    status.textContent = "Bezig met versturen…";
+    status.setAttribute("role", "status");
+    form.appendChild(status);
 
-    try {
-      const res = await fetch(form.action, {
-        method: "POST",
-        body: new FormData(form),
-        headers: { Accept: "application/json" },
-      });
-      if (!res.ok) throw new Error("Request failed");
-      form.reset();
-      status.classList.add("success");
-      status.textContent =
-        "Bedankt! Je aanvraag is verstuurd. We nemen zo snel mogelijk contact met je op.";
-    } catch {
-      status.classList.add("error");
-      status.textContent =
-        "Er ging iets mis. Probeer het opnieuw of bel/WhatsApp ons op 06 19 02 23 99.";
-    } finally {
-      button.disabled = false;
-    }
-  });
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const button = form.querySelector('button[type="submit"]');
+      button.disabled = true;
+      status.className = "form-status";
+      status.textContent = "Bezig met versturen…";
+
+      try {
+        const res = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { Accept: "application/json" },
+        });
+        if (!res.ok) throw new Error("Request failed");
+        form.reset();
+        status.classList.add("success");
+        status.textContent =
+          "Bedankt! Je aanvraag is verstuurd. We nemen zo snel mogelijk contact met je op.";
+      } catch {
+        status.classList.add("error");
+        status.textContent =
+          "Er ging iets mis. Probeer het opnieuw of bel/WhatsApp ons op 06 19 02 23 99.";
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
 
   /* ---------- Jaartal footer ---------- */
-  document.getElementById("year").textContent = new Date().getFullYear();
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
 });

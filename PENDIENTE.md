@@ -2,7 +2,6 @@
 
 Nada de esto está inventado en la web; faltan para completarla:
 
-- [PENDIENTE] Dirección o ubicación base (calle, CP, ciudad) para NAP y schema `address`
 - [PENDIENTE] Horario de atención / contacto
 - [PENDIENTE] Lista exacta de municipios de la zona de servicio (más allá de Haarlem y Amsterdam)
 - [PENDIENTE] Precios orientativos o "desde" por servicio y por persona
@@ -12,4 +11,4 @@ Nada de esto está inventado en la web; faltan para completarla:
 - [PENDIENTE] Reseñas reales de clientes (para schema Review) y permiso para citarlas
 - [PENDIENTE] Menús o paquetes concretos (para schema Menu/Product)
 - [PENDIENTE] Datos propios por ciudad (eventos, locaciones, barrios) para que las páginas de Haarlem y Amsterdam no sean genéricas
-- [PENDIENTE] Número de KvK / BTW (opcional, genera confianza)
+- [PENDIENTE] Número de BTW (el KvK ya está en la web)
